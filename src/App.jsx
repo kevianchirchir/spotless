@@ -215,7 +215,7 @@ function Player({ nav }) {
       goRoot: nav.goRoot,
     }}>
       <div className="flex min-h-0 flex-1 flex-col gap-2 px-2 pb-2">
-        <div className="flex h-14 shrink-0 items-center px-1">
+        <div className="flex h-14 shrink-0 justify-center items-center px-1">
           <SearchBar />
         </div>
         <div className="flex min-h-0 flex-1 gap-2">

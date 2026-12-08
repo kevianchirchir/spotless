@@ -14,7 +14,7 @@ export default function SearchBar() {
   }
 
   return (
-    <label className="search-input global-search relative flex h-11 w-full max-w-md items-center rounded-full">
+    <label className="search-input global-search relative flex h-11 justify-center w-full max-w-md items-center rounded-full">
       <Icon name="search" className="pointer-events-none absolute left-4 size-[18px] text-neutral-400" />
       <input
         aria-label="Search songs"
