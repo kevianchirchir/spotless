@@ -20,23 +20,8 @@
 - **12.6% faster time-to-playback** — Reaches a playable state approximately one second sooner on average.
 - **Minimal interface** — A streamlined design that prioritizes music playback over recommendations and promotional content.
 
-<<<<<<< HEAD
-## Package a Windows executable
-
-Install the build dependencies and create a standalone `Re-Spotify.exe`:
-
-```powershell
-python -m pip install -r requirements.txt
-npm install
-npm run package
-```
-
-The executable is written to `dist\Re-Spotify.exe`. It includes the built React frontend and does not require Node.js or a source checkout to run.
-
-For frontend development, run `npm run dev` and, in a second terminal, start the desktop window against the Vite server:
-=======
 <sub>Benchmarks are based on local testing and are subject to variation depending on system conditions, application state, and network conditions. Results represent initial benchmark testing rather than independently verified performance claims.</sub>
->>>>>>> 228bec44e8c43dacb29b13ad107183d8692e63aa
+
 
 ## Built With
 
