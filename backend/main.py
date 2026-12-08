@@ -26,10 +26,17 @@ DIST_ENTRY = PROJECT_ROOT / "dist" / "index.html"
 CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID", "28d16dbf68e64d23991cb72f4832d5aa")
 REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:8888/callback")
 SCOPES = (
-    "streaming user-read-playback-state user-modify-playback-state "
-    "user-read-currently-playing playlist-read-private user-library-read "
+    "streaming user-read-private user-read-playback-state "
+    "user-modify-playback-state user-read-currently-playing "
+    "playlist-read-private playlist-read-collaborative user-library-read "
     "playlist-modify-public playlist-modify-private"
 )
+REQUIRED_SCOPES = {
+    "streaming",
+    "user-read-private",
+    "playlist-read-private",
+    "playlist-read-collaborative",
+}
 
 # Persist the refresh token and approved permissions between app launches.
 # The short-lived access token remains in memory only.
@@ -136,11 +143,13 @@ class Api:
             self.scopes = set(SCOPES.split())
 
     def logged_in(self):
-        return bool(self.refresh and "streaming" in self.scopes)
+        return bool(self.refresh and REQUIRED_SCOPES.issubset(self.scopes))
 
     def get_access_token(self):
         if not self.logged_in():
-            raise RuntimeError("Sign in again and approve Spotify streaming access.")
+            raise RuntimeError(
+                "Sign in again and approve Spotify playback and playlist access."
+            )
         if time.time() > self.expires:
             try:
                 self._token(

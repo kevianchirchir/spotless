@@ -109,7 +109,7 @@ export default function App() {
           <div>
             <h1 className="text-2xl font-bold">Connect to Spotify</h1>
             <p className="mt-2 text-sm leading-6 text-neutral-400">
-              Sign in securely in your browser and approve playback access. Return here when Spotify confirms your sign-in.
+              Sign in securely in your browser and approve playback, profile, and playlist access. Return here when Spotify confirms your sign-in.
             </p>
           </div>
           <button
@@ -197,12 +197,23 @@ class PlayerErrorBoundary extends Component {
 
 function Player({ nav }) {
   const player = usePlayer()
-  const { playlists, writable } = usePlaylists()
+  const { playlists, writable, loading: playlistsLoading, error: playlistsError } = usePlaylists()
   const [searchQuery, setSearchQuery] = useState('')
   const { page } = nav
 
   return (
-    <AppContext.Provider value={{ player, playlists, writable, page, searchQuery, setSearchQuery, go: nav.go, goRoot: nav.goRoot }}>
+    <AppContext.Provider value={{
+      player,
+      playlists,
+      writable,
+      playlistsLoading,
+      playlistsError,
+      page,
+      searchQuery,
+      setSearchQuery,
+      go: nav.go,
+      goRoot: nav.goRoot,
+    }}>
       <div className="flex min-h-0 flex-1 flex-col gap-2 px-2 pb-2">
         <div className="flex h-14 shrink-0 items-center px-1">
           <SearchBar />
