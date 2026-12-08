@@ -15,7 +15,7 @@ export default function TrackPage({ id }) {
   return (
     <Page>
       <header className="mb-6 flex items-end gap-5">
-        <img src={midImage(t.album?.images)} className="size-48 shrink-0 rounded-lg bg-neutral-800 object-cover" alt="" />
+        <img src={midImage(t.album?.images)} className="hero-art size-48 shrink-0 rounded-xl bg-neutral-800 object-cover" alt="" />
         <div className="min-w-0">
           <div className="text-xs font-bold uppercase text-neutral-300">Song</div>
           <h1 className="text-4xl font-extrabold">{t.name}</h1>
@@ -27,7 +27,7 @@ export default function TrackPage({ id }) {
       </header>
       <div className="flex items-center gap-3">
         <button onClick={() => player.playTrack(t.uri)} aria-label="Play song"
-          className="grid size-12 place-items-center rounded-full bg-[#28dbff] text-black hover:scale-105">
+          className="accent-button grid size-12 place-items-center rounded-full text-black">
           <Icon name="play" />
         </button>
         <AddToPlaylist uri={t.uri} />

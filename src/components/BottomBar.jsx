@@ -23,7 +23,7 @@ export default function BottomBar() {
     ),
   )
   const sliderValue = seekPreview && seekPreview.trackId === track?.id ? seekPreview.position : elapsed
-  const small = 'p-2 hover:text-white'
+  const small = 'control-button p-2 hover:text-white'
   const tone = (on) => (on ? 'text-[#28dbff]' : 'text-neutral-400')
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function BottomBar() {
   }
 
   return (
-    <footer className="grid h-28 shrink-0 grid-cols-[minmax(0,1fr)_minmax(240px,2fr)_minmax(0,1fr)] items-center rounded-xl bg-[#121212] px-4">
+    <footer className="player-footer grid h-28 shrink-0 grid-cols-[minmax(0,1fr)_minmax(240px,2fr)_minmax(0,1fr)] items-center rounded-2xl px-4">
       <div className="flex min-w-0 items-center gap-3">
         {track && (
           <>
@@ -63,7 +63,7 @@ export default function BottomBar() {
             className={`${small} ${tone(state?.shuffle_state)}`}><Icon name="shuffle" /></button>
           <button onClick={prev} aria-label="Previous" className={`${small} text-neutral-400`}><Icon name="prev" /></button>
           <button onClick={toggle} aria-label={state?.is_playing ? 'Pause' : 'Play'}
-            className="mx-1 grid size-9 place-items-center rounded-full bg-white text-black">
+            className="accent-button mx-1 grid size-10 place-items-center rounded-full text-black">
             <Icon name={state?.is_playing ? 'pause' : 'play'} className="size-4" />
           </button>
           <button onClick={next} aria-label="Next" className={`${small} text-neutral-400`}><Icon name="next" /></button>
@@ -92,7 +92,7 @@ export default function BottomBar() {
             onKeyUp={(e) => finishSeek(e.currentTarget.value)}
             onBlur={(e) => finishSeek(e.currentTarget.value)}
             onChange={(e) => setSeekPreview({ trackId: track.id, position: Number(e.target.value) })}
-            className="h-1 min-w-0 flex-1 cursor-pointer accent-[#28dbff] disabled:cursor-not-allowed disabled:opacity-40"
+            className="player-range min-w-0 flex-1 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
           />
           <span className="w-8">{mmss(duration)}</span>
         </div>
@@ -104,7 +104,7 @@ export default function BottomBar() {
         <input type="range" min="0" max="100" aria-label="Volume" disabled={!state}
           value={state?.device?.volume_percent ?? 0}
           onChange={(e) => setVolume(Number(e.target.value))}
-          className="w-24 accent-[#28dbff]" />
+          className="volume-range w-24" />
       </div>
     </footer>
   )

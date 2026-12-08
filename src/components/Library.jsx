@@ -22,7 +22,7 @@ export default function Library() {
     <Page>
       <h1 className="mb-5 text-3xl font-extrabold">Your Library</h1>
       <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter playlists"
-        className="mb-6 w-full max-w-sm rounded-full bg-white/10 px-5 py-2.5 outline-none placeholder:text-neutral-400 focus:bg-white/20" />
+        className="search-input mb-6 w-full max-w-sm rounded-full px-5 py-2.5 outline-none placeholder:text-neutral-400" />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {shown.map((p) => <PlaylistCard key={p.id} playlist={p} />)}

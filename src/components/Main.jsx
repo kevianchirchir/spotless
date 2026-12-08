@@ -6,37 +6,60 @@ import PlaylistCard from './PlaylistCard'
 import TrackRow from './TrackRow'
 
 export default function Main({ view }) {
-  const { playlists } = useApp()
-  const [query, setQuery] = useState('')
-  const [search, setSearch] = useState({ query: '', tracks: [] })
+  const { playlists, searchQuery: query } = useApp()
+  const [search, setSearch] = useState({ query: '', tracks: [], loading: false, error: '' })
 
   useEffect(() => {
-    if (!query.trim()) return
+    const term = query.trim()
+    let active = true
+    if (!term) return () => { active = false }
+
     const id = setTimeout(async () => {
-      const r = await api.get(`/search?type=track&limit=10&q=${encodeURIComponent(query)}`)
-      setSearch({ query, tracks: r.data?.tracks?.items ?? [] })
+      setSearch({ query: term, tracks: [], loading: true, error: '' })
+      try {
+        const r = await api.get(`/search?type=track&limit=10&q=${encodeURIComponent(term)}`)
+        if (r.status >= 400) throw new Error(r.data?.error?.message || 'Could not load search results.')
+        if (active) setSearch({ query: term, tracks: r.data?.tracks?.items ?? [], loading: false, error: '' })
+      } catch (error) {
+        if (active) setSearch({ query: term, tracks: [], loading: false, error: error?.message || 'Could not load search results.' })
+      }
     }, 350)
-    return () => clearTimeout(id)
+    return () => {
+      active = false
+      clearTimeout(id)
+    }
   }, [query])
-  const tracks = search.query === query ? search.tracks : []
+  const term = query.trim()
+  const tracks = search.query === term ? search.tracks : []
 
   return (
     <Page>
-      <input autoFocus={view === 'search'} value={query} onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search songs"
-        className="mb-7 w-full max-w-sm rounded-full bg-white/10 px-5 py-2.5 outline-none placeholder:text-neutral-400 focus:bg-white/20" />
-
-      {query ? (
-        <ul>{tracks.map((t) => <li key={t.id}><TrackRow track={t} /></li>)}</ul>
+      {term ? (
+        <>
+          <h1 className="mb-5 text-2xl font-bold">Search results</h1>
+          {search.query !== term || search.loading
+            ? <p className="text-sm text-neutral-400">Searching songs…</p>
+            : search.error
+              ? <p role="alert" className="text-sm text-amber-300">{search.error}</p>
+              : tracks.length > 0
+                ? <ul>{tracks.map((t) => <li key={t.id}><TrackRow track={t} /></li>)}</ul>
+                : <p className="text-sm text-neutral-400">No songs found.</p>}
+        </>
       ) : view === 'home' ? (
         <>
-          <h1 className="mb-5 text-3xl font-extrabold">Good evening</h1>
-          <h2 className="mb-4 text-[22px] font-extrabold">Your playlists</h2>
+          <div className="mb-7">
+            <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-[#67dcf5]">Made for you</p>
+            <h1 className="text-4xl font-extrabold tracking-tight">Good evening</h1>
+          </div>
+          <div className="mb-4 flex items-end justify-between">
+            <h2 className="text-[22px] font-extrabold">Your playlists</h2>
+            {playlists.length > 8 && <span className="text-xs font-semibold text-neutral-400">View all</span>}
+          </div>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {playlists.slice(0, 8).map((p) => <PlaylistCard key={p.id} playlist={p} />)}
           </div>
         </>
-      ) : null}
+      ) : <p className="text-sm text-neutral-400">Search for a song to get started.</p>}
     </Page>
   )
 }

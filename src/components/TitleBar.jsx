@@ -3,16 +3,16 @@ import Icon from './Icon'
 const win = (m) => () => window.pywebview?.api?.[m]?.()
 
 export default function TitleBar({ canBack, onBack, onSignOut }) {
-  const btn = 'grid h-9 w-12 place-items-center text-neutral-300 hover:bg-white/10'
+  const btn = 'grid h-9 w-12 place-items-center text-neutral-400 transition hover:bg-white/10 hover:text-white'
   return (
-    <div className="flex h-9 shrink-0 select-none items-center bg-black">
+    <div className="app-titlebar flex h-10 shrink-0 select-none items-center">
       <button onClick={onBack} disabled={!canBack} aria-label="Back"
         className={`${btn} disabled:opacity-30 disabled:hover:bg-transparent`}>
         <Icon name="back" />
       </button>
-      <div className="pywebview-drag-region h-full flex-1 px-3 text-xs leading-9 text-neutral-400"
+      <div className="pywebview-drag-region h-full flex-1 px-3 text-xs leading-10 text-neutral-400"
         onDoubleClick={win('toggle_maximize')}>
-        Re-Spotify
+        <span className="font-semibold tracking-wide text-neutral-300">SPOTLESS</span>
       </div>
       {onSignOut && (
         <button onClick={onSignOut} className="h-9 px-3 text-xs text-neutral-300 hover:bg-white/10 hover:text-white">

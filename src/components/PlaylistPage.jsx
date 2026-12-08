@@ -14,7 +14,7 @@ export default function PlaylistPage({ playlist }) {
   return (
     <Page>
       <header className="mb-6 flex items-end gap-5">
-        <img src={midImage(playlist.images)} className="size-40 shrink-0 rounded-lg bg-neutral-800 object-cover" alt="" />
+        <img src={midImage(playlist.images)} className="hero-art size-40 shrink-0 rounded-xl bg-neutral-800 object-cover" alt="" />
         <div className="min-w-0">
           <div className="text-xs font-bold uppercase text-neutral-300">Playlist</div>
           <h1 className="truncate text-4xl font-extrabold">{playlist.name}</h1>
@@ -23,7 +23,7 @@ export default function PlaylistPage({ playlist }) {
       </header>
 
       <button onClick={() => player.playContext(playlist.uri)} aria-label="Play playlist"
-        className="mb-6 grid size-12 place-items-center rounded-full bg-[#28dbff] text-black hover:scale-105">
+        className="accent-button mb-6 grid size-12 place-items-center rounded-full text-black">
         <Icon name="play" />
       </button>
 

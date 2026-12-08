@@ -21,7 +21,7 @@ export default function ArtistPage({ id }) {
   return (
     <Page>
       <header className="mb-6 flex items-end gap-5">
-        <img src={midImage(a.images)} className="size-40 shrink-0 rounded-full bg-neutral-800 object-cover" alt="" />
+        <img src={midImage(a.images)} className="hero-art size-40 shrink-0 rounded-full bg-neutral-800 object-cover" alt="" />
         <div className="min-w-0">
           <div className="text-xs font-bold uppercase text-neutral-300">Artist</div>
           <h1 className="truncate text-4xl font-extrabold">{a.name}</h1>
@@ -30,7 +30,7 @@ export default function ArtistPage({ id }) {
       </header>
 
       <button onClick={() => player.playContext(a.uri)} aria-label="Play artist"
-        className="mb-6 grid size-12 place-items-center rounded-full bg-[#28dbff] text-black hover:scale-105">
+        className="accent-button mb-6 grid size-12 place-items-center rounded-full text-black">
         <Icon name="play" />
       </button>
 
@@ -49,7 +49,7 @@ export default function ArtistPage({ id }) {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {releases.map((r) => (
               <button key={r.id} onClick={() => player.playContext(r.uri)}
-                className="flex flex-col gap-3 rounded-xl bg-[#181818] p-3.5 text-left hover:bg-[#242424]">
+                className="card-surface flex flex-col gap-3 rounded-xl p-3.5 text-left">
                 <img src={midImage(r.images)} loading="lazy" decoding="async"
                   className="aspect-square w-full rounded-md bg-neutral-800 object-cover" alt="" />
                 <span className="min-w-0">

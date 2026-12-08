@@ -7,7 +7,7 @@ import AddToPlaylist from './AddToPlaylist'
 export default function TrackRow({ track, context }) {
   const { player, go } = useApp()
   return (
-    <div className="group flex items-center gap-3 rounded-md p-2 hover:bg-white/10">
+    <div className="track-row group flex items-center gap-3 rounded-lg p-2">
       <button onClick={() => player.playTrack(track.uri, context)} aria-label={`Play ${track.name}`}
         className="relative size-10 shrink-0 overflow-hidden rounded bg-neutral-800">
         <img src={smallImage(track.album?.images)} width="40" height="40" loading="lazy" decoding="async"

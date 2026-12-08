@@ -8,8 +8,8 @@ export default function Sidebar() {
 
   const nav = (id, label, icon) => (
     <button onClick={() => goRoot(id)}
-      className={`flex items-center gap-3 rounded-md px-2 py-2 text-left font-semibold hover:text-white ${
-        page.view === id ? 'text-white' : 'text-neutral-400'
+      className={`nav-button flex items-center gap-3 rounded-lg px-3 py-2.5 text-left font-semibold hover:text-white ${
+        page.view === id ? 'active' : 'text-neutral-400'
       }`}>
       <Icon name={icon} className="size-[22px] shrink-0" />
       {label}
@@ -17,7 +17,7 @@ export default function Sidebar() {
   )
 
   return (
-    <aside className="flex w-60 shrink-0 flex-col gap-1 rounded-xl bg-[#121212] p-4">
+    <aside className="glass-panel flex w-60 shrink-0 flex-col gap-1 rounded-2xl p-4">
       {nav('home', 'Home', 'home')}
       {nav('library', 'Your Library', 'library')}
 
@@ -26,7 +26,7 @@ export default function Sidebar() {
         {playlists.map((p) => (
           <li key={p.id}>
             <button onClick={() => go({ view: 'playlist', playlist: p })}
-              className="flex w-full items-center gap-3 rounded-md p-2 text-left hover:bg-white/10">
+              className="playlist-nav flex w-full items-center gap-3 rounded-lg p-2 text-left">
               <img src={smallImage(p.images)} width="40" height="40" loading="lazy" decoding="async"
                 className="size-10 shrink-0 rounded bg-neutral-800 object-cover" alt="" />
               <span className={`truncate text-sm ${playingUri === p.uri ? 'text-[#28dbff]' : ''}`}>{p.name}</span>

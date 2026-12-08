@@ -11,6 +11,7 @@ import Library from './components/Library.jsx'
 import PlaylistPage from './components/PlaylistPage.jsx'
 import ArtistPage from './components/ArtistPage.jsx'
 import TrackPage from './components/TrackPage.jsx'
+import SearchBar from './components/SearchBar.jsx'
 import './App.css'
 
 export default function App() {
@@ -93,12 +94,16 @@ export default function App() {
 
   let body
   if (authed === null) {
-    body = <div className="grid flex-1 place-items-center text-neutral-400">Starting…</div>
+    body = (
+      <div className="grid flex-1 place-items-center text-neutral-400">
+        <div className="text-sm">Starting your music</div>
+      </div>
+    )
   } else if (!authed) {
     body = (
       <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto px-6 py-10">
-        <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-2xl bg-[#121212] p-8 text-center">
-          <div className="grid size-14 place-items-center rounded-full bg-[#28dbff]/10 text-2xl text-[#28dbff]" aria-hidden="true">
+        <div className="login-card flex w-full max-w-md flex-col items-center gap-5 rounded-3xl p-8 text-center">
+          <div className="brand-mark grid size-16 place-items-center rounded-2xl text-3xl text-black" aria-hidden="true">
             ♪
           </div>
           <div>
@@ -110,7 +115,7 @@ export default function App() {
           <button
             onClick={login}
             disabled={signingIn}
-            className="rounded-full bg-[#28dbff] px-8 py-3 font-bold text-black transition hover:scale-[1.02] hover:bg-[#28dbff] disabled:cursor-wait disabled:opacity-60"
+            className="accent-button rounded-full px-8 py-3 font-bold text-black disabled:cursor-wait disabled:opacity-60"
           >
             {signingIn ? 'Waiting for Spotify…' : 'Continue with Spotify'}
           </button>
@@ -136,7 +141,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-black text-white">
+    <div className="app-shell flex h-screen flex-col overflow-hidden text-white">
       <TitleBar canBack={nav.canBack} onBack={nav.back} onSignOut={authed ? signOut : undefined} />
       {body}
     </div>
@@ -193,11 +198,15 @@ class PlayerErrorBoundary extends Component {
 function Player({ nav }) {
   const player = usePlayer()
   const { playlists, writable } = usePlaylists()
+  const [searchQuery, setSearchQuery] = useState('')
   const { page } = nav
 
   return (
-    <AppContext.Provider value={{ player, playlists, writable, page, go: nav.go, goRoot: nav.goRoot }}>
+    <AppContext.Provider value={{ player, playlists, writable, page, searchQuery, setSearchQuery, go: nav.go, goRoot: nav.goRoot }}>
       <div className="flex min-h-0 flex-1 flex-col gap-2 px-2 pb-2">
+        <div className="flex h-14 shrink-0 items-center px-1">
+          <SearchBar />
+        </div>
         <div className="flex min-h-0 flex-1 gap-2">
           <Sidebar />
           {page.view === 'library' ? <Library />
