@@ -103,11 +103,9 @@ export default function App() {
     body = (
       <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto px-6 py-10">
         <div className="login-card flex w-full max-w-md flex-col items-center gap-5 rounded-3xl p-8 text-center">
-          <div className="brand-mark grid size-16 place-items-center rounded-2xl text-3xl text-black" aria-hidden="true">
-            ♪
-          </div>
+          <img src="/spotless_icon.png" className='animate-float w-20 rounded-xl'/>
           <div>
-            <h1 className="text-2xl font-bold">Connect to Spotify</h1>
+            <h1 className="text-2xl font-bold">Hello!<br/>Welcome to Spotless</h1>
             <p className="mt-2 text-sm leading-6 text-neutral-400">
               Sign in securely in your browser and approve playback, profile, playlist, and library access. Return here when Spotify confirms your sign-in.
             </p>

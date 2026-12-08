@@ -12,7 +12,10 @@ export default function TitleBar({ canBack, onBack, onSignOut }) {
       </button>
       <div className="pywebview-drag-region h-full flex-1 px-3 text-xs leading-10 text-neutral-400"
         onDoubleClick={win('toggle_maximize')}>
-        <span className="font-semibold tracking-wide text-neutral-300">Spotless</span>
+        <span className="flex h-full items-center gap-2 font-semibold tracking-wide text-neutral-300">
+          <img src="/spotless_icon.png" alt="" className="size-6 shrink-0 object-contain" />
+          Spotless
+        </span>
       </div>
       {onSignOut && (
         <button onClick={onSignOut} className="h-9 px-3 text-xs text-neutral-300 hover:bg-white/10 hover:text-white">
