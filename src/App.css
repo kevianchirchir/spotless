@@ -4,6 +4,8 @@
 :root {
   --accent: #28dbff;
   --accent-strong: #00c8f4;
+  --range-fill: #2dd4bf;
+  --range-track: rgba(255, 255, 255, 0.16);
   --panel: rgba(18, 18, 18, 0.92);
   --panel-hover: rgba(36, 36, 36, 0.92);
   --hairline: rgba(255, 255, 255, 0.07);
@@ -168,7 +170,6 @@
   appearance: none;
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
   outline: none;
 }
 

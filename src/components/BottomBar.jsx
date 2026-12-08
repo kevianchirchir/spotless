@@ -5,6 +5,7 @@ import { useApp } from '../AppContext'
 import Icon from './Icon'
 import ArtistLinks from './ArtistLinks'
 import AddToPlaylist from './AddToPlaylist'
+import { spotifyVolumeToSlider } from '../volume'
 
 export default function BottomBar() {
   const { player, go } = useApp()
@@ -23,6 +24,8 @@ export default function BottomBar() {
     ),
   )
   const sliderValue = seekPreview && seekPreview.trackId === track?.id ? seekPreview.position : elapsed
+  const playedPercent = duration ? Math.min(100, Math.max(0, (sliderValue / duration) * 100)) : 0
+  const volumeSliderValue = spotifyVolumeToSlider(state?.device?.volume_percent ?? 0)
   const small = 'control-button p-2 hover:text-white'
   const tone = (on) => (on ? 'text-[#28dbff]' : 'text-neutral-400')
 
@@ -92,6 +95,7 @@ export default function BottomBar() {
             onKeyUp={(e) => finishSeek(e.currentTarget.value)}
             onBlur={(e) => finishSeek(e.currentTarget.value)}
             onChange={(e) => setSeekPreview({ trackId: track.id, position: Number(e.target.value) })}
+            style={{ background: `linear-gradient(to right, var(--range-fill) ${playedPercent}%, var(--range-track) ${playedPercent}%)` }}
             className="player-range min-w-0 flex-1 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
           />
           <span className="w-8">{mmss(duration)}</span>
@@ -102,8 +106,9 @@ export default function BottomBar() {
       <div className="flex items-center justify-end gap-2 text-neutral-400">
         <Icon name="volume" />
         <input type="range" min="0" max="100" aria-label="Volume" disabled={!state}
-          value={state?.device?.volume_percent ?? 0}
+          value={volumeSliderValue}
           onChange={(e) => setVolume(Number(e.target.value))}
+          style={{ background: `linear-gradient(to right, var(--range-fill) ${volumeSliderValue}%, var(--range-track) ${volumeSliderValue}%)` }}
           className="volume-range w-24" />
       </div>
     </footer>

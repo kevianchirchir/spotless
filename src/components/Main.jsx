@@ -6,7 +6,7 @@ import PlaylistCard from './PlaylistCard'
 import TrackRow from './TrackRow'
 
 export default function Main({ view }) {
-  const { playlists, searchQuery: query } = useApp()
+  const { playlists, searchQuery: query, goRoot } = useApp()
   const [search, setSearch] = useState({ query: '', tracks: [], loading: false, error: '' })
 
   useEffect(() => {
@@ -53,7 +53,7 @@ export default function Main({ view }) {
           </div>
           <div className="mb-4 flex items-end justify-between">
             <h2 className="text-[22px] font-extrabold">Your playlists</h2>
-            {playlists.length > 8 && <span className="text-xs font-semibold text-neutral-400">View all</span>}
+            {playlists.length > 8 && <button className="text-xs font-semibold text-neutral-400 hover:text-white transition-colors cursor-pointer" onClick={() => goRoot("library")}>View all</button>}
           </div>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {playlists.slice(0, 8).map((p) => <PlaylistCard key={p.id} playlist={p} />)}

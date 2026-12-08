@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from './spotify'
+import { sliderToSpotifyVolume } from './volume'
 
 let sdkPromise
 
@@ -209,17 +210,18 @@ export default function usePlayer() {
     })
 
   const setVolume = (value) => {
+    const volumePercent = sliderToSpotifyVolume(value)
     volAt.current = Date.now()
     setState((current) => current && {
       ...current,
-      device: { ...current.device, volume_percent: value },
+      device: { ...current.device, volume_percent: volumePercent },
     })
     clearTimeout(volTimer.current)
 
     // Update the slider immediately, but wait until dragging pauses before
     // sending a volume request to Spotify.
     volTimer.current = setTimeout(
-      () => command('put', '/me/player/volume', { volume_percent: value }),
+      () => command('put', '/me/player/volume', { volume_percent: volumePercent }),
       150,
     )
   }
