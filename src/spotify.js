@@ -6,6 +6,7 @@ export const api = {
   get: (p) => call('GET', p),
   put: (p, b) => call('PUT', p, b),
   post: (p, b) => call('POST', p, b),
+  delete: (p, b) => call('DELETE', p, b),
 }
 
 export const smallImage = (imgs) => imgs?.at(-1)?.url

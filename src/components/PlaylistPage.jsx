@@ -1,15 +1,38 @@
-import { useGet, midImage } from '../spotify'
+import { useGet, midImage, api } from '../spotify'
+import { useState } from 'react'
 import { useApp } from '../AppContext'
 import Page from './Page'
 import Icon from './Icon'
 import TrackRow from './TrackRow'
 
 export default function PlaylistPage({ playlist }) {
-  const { player } = useApp()
+  const { player, writable } = useApp()
   const { loading, status, data } = useGet(`/playlists/${playlist.id}/items?limit=50`)
+  const [removedPositions, setRemovedPositions] = useState([])
+  const [removingPosition, setRemovingPosition] = useState(null)
+  const [removeError, setRemoveError] = useState('')
+  const canEdit = writable.some((item) => item.id === playlist.id)
   const tracks = (data?.items ?? [])
-    .map((i) => i.item ?? i.track)
-    .filter((t) => t?.uri?.startsWith('spotify:track:'))
+    .map((entry, position) => ({ track: entry.item ?? entry.track, position }))
+    .filter(({ track, position }) => track?.uri?.startsWith('spotify:track:') && !removedPositions.includes(position))
+
+  const removeTrack = async ({ track, position }) => {
+    setRemovingPosition(position)
+    setRemoveError('')
+    try {
+      const response = await api.delete(`/playlists/${playlist.id}/items`, {
+        items: [{ uri: track.uri }],
+      })
+      if (response.status < 200 || response.status >= 300) {
+        throw new Error(response.data?.error?.message || 'Could not remove this song from the playlist.')
+      }
+      setRemovedPositions((current) => [...current, position])
+    } catch (error) {
+      setRemoveError(error?.message || 'Could not remove this song from the playlist.')
+    } finally {
+      setRemovingPosition(null)
+    }
+  }
 
   return (
     <Page>
@@ -34,9 +57,18 @@ export default function PlaylistPage({ playlist }) {
         </p>
       )}
       {!loading && status === 200 && tracks.length === 0 && <p className="text-sm text-neutral-400">No songs yet.</p>}
+      {removeError && <p role="alert" className="mb-3 text-sm text-amber-300">{removeError}</p>}
       <ul>
-        {tracks.map((t, i) => (
-          <li key={`${t.id}-${i}`}><TrackRow track={t} context={playlist.uri} /></li>
+        {tracks.map(({ track, position }) => (
+          <li key={`${track.id}-${position}`}>
+            <TrackRow
+              track={track}
+              context={playlist.uri}
+              onRemove={canEdit ? () => removeTrack({ track, position }) : undefined}
+              removeLabel={`Remove ${track.name} from ${playlist.name}`}
+              removeDisabled={removingPosition === position}
+            />
+          </li>
         ))}
       </ul>
     </Page>

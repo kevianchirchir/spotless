@@ -3,6 +3,7 @@ const paths = {
   search: <><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>,
   library: <path d="M5 4v16M10 4v16M15 5l4 15" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  trash: <><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /><path d="M10 11v5M14 11v5" /></>,
   back: <path d="M15 5l-7 7 7 7" />,
   min: <path d="M5 12h14" />,
   max: <rect x="5" y="5" width="14" height="14" rx="1" />,

@@ -4,7 +4,7 @@ import Icon from './Icon'
 import ArtistLinks from './ArtistLinks'
 import AddToPlaylist from './AddToPlaylist'
 
-export default function TrackRow({ track, context }) {
+export default function TrackRow({ track, context, onRemove, removeLabel, removeDisabled = false }) {
   const { player, go } = useApp()
   return (
     <div className="track-row group flex items-center gap-3 rounded-lg p-2">
@@ -23,6 +23,17 @@ export default function TrackRow({ track, context }) {
         </button>
         <ArtistLinks artists={track.artists} className="text-xs" />
       </div>
+      {onRemove && (
+        <button
+          onClick={() => onRemove(track)}
+          disabled={removeDisabled}
+          aria-label={removeLabel || `Remove ${track.name}`}
+          title={removeLabel || `Remove ${track.name}`}
+          className="rounded-full p-2 text-neutral-500 transition hover:bg-red-400/10 hover:text-red-300 disabled:cursor-wait disabled:opacity-50"
+        >
+          <Icon name="trash" className="size-4" />
+        </button>
+      )}
       <AddToPlaylist uri={track.uri} />
     </div>
   )

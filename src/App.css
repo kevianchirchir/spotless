@@ -152,7 +152,7 @@
 
 .track-row:hover {
   border-color: rgba(255, 255, 255, 0.045);
-  background: rgba(255, 255, 255, 0.065);
+  background: rgba(0, 247, 255, 0.065);
   transform: translateX(2px);
 }
 

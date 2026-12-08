@@ -109,7 +109,7 @@ export default function App() {
           <div>
             <h1 className="text-2xl font-bold">Connect to Spotify</h1>
             <p className="mt-2 text-sm leading-6 text-neutral-400">
-              Sign in securely in your browser and approve playback, profile, and playlist access. Return here when Spotify confirms your sign-in.
+              Sign in securely in your browser and approve playback, profile, playlist, and library access. Return here when Spotify confirms your sign-in.
             </p>
           </div>
           <button

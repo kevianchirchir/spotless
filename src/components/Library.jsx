@@ -9,6 +9,8 @@ export default function Library() {
   const { playlists } = useApp()
   const [filter, setFilter] = useState('')
   const [liked, setLiked] = useState(null)
+  const [removingId, setRemovingId] = useState(null)
+  const [removeError, setRemoveError] = useState('')
 
   useEffect(() => {
     api.get('/me/tracks?limit=20').then((r) =>
@@ -17,6 +19,22 @@ export default function Library() {
   }, [])
 
   const shown = playlists.filter((p) => p.name.toLowerCase().includes(filter.toLowerCase()))
+
+  const removeLiked = async (track) => {
+    setRemovingId(track.id)
+    setRemoveError('')
+    try {
+      const response = await api.delete(`/me/library?uris=${encodeURIComponent(track.uri)}`)
+      if (response.status < 200 || response.status >= 300) {
+        throw new Error(response.data?.error?.message || 'Could not remove this song from your liked songs.')
+      }
+      setLiked((current) => current.filter((item) => item.id !== track.id))
+    } catch (error) {
+      setRemoveError(error?.message || 'Could not remove this song from your liked songs.')
+    } finally {
+      setRemovingId(null)
+    }
+  }
 
   return (
     <Page>
@@ -30,9 +48,21 @@ export default function Library() {
       {!shown.length && <p className="text-sm text-neutral-400">No playlists found.</p>}
 
       <h2 className="mb-3 mt-9 text-[22px] font-extrabold">Liked songs</h2>
+      {removeError && <p role="alert" className="mb-3 text-sm text-amber-300">{removeError}</p>}
       {liked === null && <p className="text-sm text-neutral-400">Loading…</p>}
       {liked?.length === 0 && <p className="text-sm text-neutral-400">Nothing here yet.</p>}
-      <ul>{liked?.map((t) => <li key={t.id}><TrackRow track={t} /></li>)}</ul>
+      <ul>
+        {liked?.map((t) => (
+          <li key={t.id}>
+            <TrackRow
+              track={t}
+              onRemove={removeLiked}
+              removeLabel={`Remove ${t.name} from liked songs`}
+              removeDisabled={removingId === t.id}
+            />
+          </li>
+        ))}
+      </ul>
     </Page>
   )
 }

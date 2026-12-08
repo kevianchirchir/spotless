@@ -28,7 +28,7 @@ REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:8888/callback
 SCOPES = (
     "streaming user-read-private user-read-playback-state "
     "user-modify-playback-state user-read-currently-playing "
-    "playlist-read-private playlist-read-collaborative user-library-read "
+    "playlist-read-private playlist-read-collaborative user-library-read user-library-modify "
     "playlist-modify-public playlist-modify-private"
 )
 REQUIRED_SCOPES = {
@@ -36,6 +36,9 @@ REQUIRED_SCOPES = {
     "user-read-private",
     "playlist-read-private",
     "playlist-read-collaborative",
+    "user-library-modify",
+    "playlist-modify-public",
+    "playlist-modify-private",
 }
 
 # Persist the refresh token and approved permissions between app launches.
@@ -148,7 +151,7 @@ class Api:
     def get_access_token(self):
         if not self.logged_in():
             raise RuntimeError(
-                "Sign in again and approve Spotify playback and playlist access."
+                "Sign in again and approve Spotify playback, playlist, and library access."
             )
         if time.time() > self.expires:
             try:
@@ -296,10 +299,10 @@ class Api:
         except (RuntimeError, KeyError) as error:
             return {"ok": False, "error": str(error)}
 
-        if "streaming" not in self.scopes:
+        if not REQUIRED_SCOPES.issubset(self.scopes):
             return {
                 "ok": False,
-                "error": "Spotify streaming access was not granted. Please sign in again and approve the requested permissions.",
+                "error": "Some required Spotify permissions were not granted. Please sign in again and approve the requested permissions.",
             }
         SCOPE_FILE.write_text(" ".join(sorted(self.scopes)))
         return {"ok": True}
